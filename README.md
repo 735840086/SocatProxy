@@ -19,6 +19,7 @@
   <a href="https://github.com/735840086/SocatProxy">
     <img src="https://img.shields.io/github/stars/735840086/SocatProxy?style=flat&color=F59E0B&logo=github" alt="GitHub Stars">
   </a>
+  <img src="https://img.shields.io/badge/性能-10K%20并发-8B5CF6?logo=lightning&logoColor=white" alt="Performance">
   <img src="https://img.shields.io/badge/平台-Linux%20%7C%20Windows-06B6D4?logo=linux&logoColor=white" alt="Platform">
   <img src="https://img.shields.io/badge/Built%20with-Rust-DEA584?logo=rust&logoColor=white" alt="Rust">
 </p>
