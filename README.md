@@ -71,8 +71,8 @@
 | ⚡ **多隧道分片连接池** | 每端口预建 `1–8` 条复用长连接，按会话最少自动均衡分发，支持端口启停与本地端口覆盖 |
 | 🔌 **推送地址一键同步** | 支持加密短格式推送地址导入与实时测速，自动同步服务端启用端口列表并热生效 |
 | 📊 **可视化 Web 控制台** | 亮/暗双主题、中/英双语，内嵌离线图表与字体，实时查看流量、压缩比、延迟与设备状态 |
-| 🌐 **Linux / Windows 双端** | Linux 静态无依赖二进制 + `systemd` 13 项运维脚本；Windows 原生窗口 + 系统托盘常驻 |
-| 🧱 **生产级稳定与自愈** | 独立多端点 5 秒断网检测、单飞 DNS 缓存兜底、日志轮转与加密异常诊断，配置损坏自动备份 |
+| 🌐 **双平台原生支持** | Linux 静态无依赖二进制 + `systemd` 13 项运维脚本；Windows 原生窗口 + 系统托盘常驻 |
+| 🧱 **生产级稳定与自愈** | 多端点 5 秒断网检测、单飞 DNS 缓存兜底、日志轮转与加密异常诊断，配置损坏自动备份 |
 
 </div>
 
@@ -80,14 +80,35 @@
 
 ## 🏗️ 架构与工作流
 
-```mermaid
-flowchart LR
-    A["矿机集群<br/>ASIC / GPU / CPU"] --> B["SocatProxy 本地端<br/>高并发监听 · 端口可覆盖"]
-    B --> C["压缩与安全隧道层<br/>流式/深度压缩 · 抗检测加密封装<br/>多隧道分片池 (1–8)"]
-    C --> D["SocatMiner 远端节点<br/>指纹固定 · 智能解包"]
-    D --> E["全球主流矿池<br/>Stratum 协议"]
-    W["内置 Web 控制台 / 系统托盘<br/>双主题 · 双语 · 实时图表"] -.->|"热更新 · 测速 · 监控 · 日志"| B
-```
+<div align="center">
+
+<table>
+  <thead>
+    <tr>
+      <th align="center">① 矿机接入 ➔</th>
+      <th align="center">② 本地代理 ➔</th>
+      <th align="center">③ 安全隧道 ➔</th>
+      <th align="center">④ 远端节点 ➔</th>
+      <th align="center">⑤ 上游矿池</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><b>矿机集群</b><br><sub>ASIC / GPU / CPU</sub></td>
+      <td align="center"><b>SocatProxy<br>本地端</b><br><sub>高并发监听<br>端口可覆盖</sub></td>
+      <td align="center"><b>压缩与安全隧道层</b><br><sub>流式 / 深度压缩<br>抗检测加密封装<br>多隧道分片池 <code>1–8</code></sub></td>
+      <td align="center"><b>SocatMiner<br>远端节点</b><br><sub>指纹固定校验<br>协议智能解包</sub></td>
+      <td align="center"><b>全球主流矿池</b><br><sub>Stratum 协议</sub></td>
+    </tr>
+    <tr>
+      <td align="center"><b>控制面联动</b></td>
+      <td align="center"><b>↑ 管控本地端</b><br><sub>配置实时热生效</sub></td>
+      <td colspan="3" align="left"><b>内置 Web 控制台 / 系统托盘</b><br><sub>双主题 · 双语 · 实时图表</sub><br>联动能力：<code>热更新</code> · <code>测速</code> · <code>监控</code> · <code>日志</code> → <b>SocatProxy 本地端</b></td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
 
 - **矿机零改造接入**：矿机只需指向本地 `SocatProxy` 监听地址，无需更改矿池协议与矿工配置。
 - **远端同步不冲突**：支持在本地控制台单独覆盖监听端口、长连接数与压缩等级，远端周期同步与服务重启均完整保留。
@@ -102,10 +123,10 @@ flowchart LR
 <div align="center">
 
 | 等级 | 定位 | 核心机制 | 流量开销参考 |
-|:---:|:---|:---|:---:|
-| **标准**（默认） | 低开销均衡 | 全帧加密 + 长度头加密 + 轻度随机填充 + 随机心跳抖动，抹除固定包头与规律心跳特征 | 约 `+8% ~ 12%` |
-| **增强** | 指纹伪装 + 防探测 | 在标准档基础上叠加浏览器指纹伪装（套件顺序 + ALPN 协商 + 域名 SNI）与真实站点回落防主动探测，回拨探测返回正常网页 | 几乎零额外流量 |
-| **极致** | 三层全开 + 无感轮换 | 三层全开，叠加加密封装、15~45 分钟无感连接轮换与更强分桶填充，消除超长单连接与包长特征 | 约 `+15% ~ 25%` |
+|:---:|:---:|:---|:---:|
+| **标准**<br><sub>（默认）</sub> | 低开销均衡 | 全帧加密 + 长度头加密 + 轻度随机填充 + 随机心跳抖动，<br>抹除固定包头与规律心跳特征 | 约 `+8%~12%` |
+| **增强** | 指纹伪装<br>防探测 | 在标准档基础上叠加浏览器指纹伪装（套件顺序 + ALPN + SNI），<br>配合真实站点回落防主动探测，未鉴权探测返回正常网页 | 几乎零额外 |
+| **极致** | 三层全开<br>无感轮换 | 三层全开，叠加加密封装与 15~45 分钟无感连接轮换，<br>配合更强分桶填充，消除超长单连接与包长特征 | 约 `+15%~25%` |
 
 </div>
 
@@ -123,14 +144,16 @@ SocatProxy 提供**两层可组合压缩能力**，可在全局或单端口维�
 
 <div align="center">
 
-<img src="https://cdn.jsdelivr.net/npm/@creativebrandon/cryptocurrency-icons@0.0.4/svg/color/btc.svg" alt="BTC" title="Bitcoin (BTC)" height="38" hspace="8">
-<img src="https://cdn.jsdelivr.net/npm/@creativebrandon/cryptocurrency-icons@0.0.4/svg/color/ltc.svg" alt="LTC" title="Litecoin (LTC)" height="38" hspace="8">
-<img src="https://cdn.jsdelivr.net/npm/@creativebrandon/cryptocurrency-icons@0.0.4/svg/color/bch.svg" alt="BCH" title="Bitcoin Cash (BCH)" height="38" hspace="8">
-<img src="https://cdn.jsdelivr.net/npm/@creativebrandon/cryptocurrency-icons@0.0.4/svg/color/bsv.svg" alt="BSV" title="Bitcoin SV (BSV)" height="38" hspace="8">
-<img src="https://cdn.jsdelivr.net/npm/@creativebrandon/cryptocurrency-icons@0.0.4/svg/color/doge.svg" alt="DOGE" title="Dogecoin (DOGE)" height="38" hspace="8">
-<img src="https://cdn.jsdelivr.net/npm/@creativebrandon/cryptocurrency-icons@0.0.4/svg/color/zec.svg" alt="ZEC" title="Zcash (ZEC)" height="38" hspace="8">
+<p>
+  <img src="https://fastly.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/svg/color/btc.svg" alt="BTC" title="Bitcoin (BTC)" width="38" height="38" hspace="8">
+  <img src="https://fastly.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/svg/color/ltc.svg" alt="LTC" title="Litecoin (LTC)" width="38" height="38" hspace="8">
+  <img src="https://fastly.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/svg/color/bch.svg" alt="BCH" title="Bitcoin Cash (BCH)" width="38" height="38" hspace="8">
+  <img src="https://cryptologos.cc/logos/bitcoin-sv-bsv-logo.svg" alt="BSV" title="Bitcoin SV (BSV)" width="38" height="38" hspace="8">
+  <img src="https://fastly.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/svg/color/doge.svg" alt="DOGE" title="Dogecoin (DOGE)" width="38" height="38" hspace="8">
+  <img src="https://fastly.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/svg/color/zec.svg" alt="ZEC" title="Zcash (ZEC)" width="38" height="38" hspace="8">
+</p>
 
-<sub>以上币种支持协议级深度流量压缩；标准加密转发兼容服务端启用的所有 Stratum 协议端口</sub>
+<p><sub>以上币种支持协议级深度流量压缩；标准加密转发兼容服务端启用的所有 Stratum 协议端口</sub></p>
 
 </div>
 
@@ -141,29 +164,13 @@ SocatProxy 提供**两层可组合压缩能力**，可在全局或单端口维�
 控制台内置于单二进制中，图表库（ECharts）与中文字体均离线打包，内网无外网环境也能秒开：
 
 | 功能区 | 核心能力 |
-|:---|:---|
-| **总览仪表盘** | `24H 综合流量` 实时曲线与压缩率统计、原始流量 vs 实际压缩流量、入/出口连接数、活跃与断开设备数、远端平均延迟 |
-| **主机监控卡片** | 实时展示程序版本、运行时长、操作系统、CPU 核心/线程、内存占用、系统负载与存储用量 |
-| **端口转发列表** | 展示币种、远端服务器与端口延迟、入/出站流量、`24H 断连`、矿机连接地址一键复制、`2H 原流量/压缩后`、压缩率/等级、连接数、在线设备与端口状态（启用/占用/停止） |
-| **单端口精细控制** | 支持单独停止/开启/重新检测占用端口、自定义本地监听端口覆盖、指定专属长连接数（`1–8`）、专属压缩等级（`1–6`）与深度压缩开关 |
-| **系统管理菜单** | 管理推送地址（含实时「地址检测」测速）、修改 Web 端口、安全访问地址（自定义路径前缀）、加密隧道管理、数据压缩等级、端口长连接数、远端同步间隔（`10–3600` 秒）、修改管理密码 |
-| **日志与体验** | 运行日志实时查看与一键清空、亮/暗双主题切换、中/英双语切换、记住密码、外网断开 5 秒周期自动检测告警 |
-
----
-
-## 🧩 核心模块与设计参数
-
-| 模块 / 指标 | 能力 / 规格 | 说明 |
-|:---|:---:|:---|
-| **默认句柄上限** | 目标 `262,144` | 启动时自动查询并尝试抬升 `RLIMIT_NOFILE`，避免大并发连接耗尽句柄 |
-| **监听连接队列** | `8,192` | 高 backlog 接入监听，缓解断网重连瞬间的建连丢包 |
-| **单端口隧道池** | `1–8` 条长连接 | 默认 `4` 条复用通道，按会话最少分发，支持全局与单端口覆盖 |
-| **远端同步间隔** | `10–3,600` 秒 | 默认 `60` 秒，自动拉取启用端口列表与证书指纹，保留本地覆盖项 |
-| **外网连通检测** | 每 `5` 秒并发探测 | 国内外多端点双端口 TCP 探测，避免单点误报，断网自动提示与恢复 |
-| **DNS 单飞缓存** | TTL `60` 秒 | 并发合并解析请求，上游瞬断时自动回落陈旧记录兜底 |
-| **设备追踪容量** | 单类上限 `10,000` | 在线/离线设备表封顶并按最老时间戳淘汰，防止异常流量撑爆内存 |
-| **运行日志轮转** | `10 MiB` / `3 天` / `30 MiB` | 单文件上限、保留天数与总量硬封顶，失败退避防 I/O 风暴 |
-| **加密诊断日志** | 按小时分片 / `72 小时` / `32 MiB` | 与运行日志隔离，认证加密落盘捕获崩溃与核心异常，防长期运行爆盘 |
+|:---:|:---|
+| **总览仪表盘** | `24H 综合流量` 实时曲线与压缩率统计、原始流量 vs 实际压缩流量，<br>入/出口连接数、活跃与断开设备数、远端平均延迟 |
+| **主机监控卡片** | 实时展示程序版本、运行时长、操作系统、CPU 核心/线程、<br>内存占用、系统负载与存储用量 |
+| **端口转发列表** | 展示币种、远端服务器与端口延迟、入/出站流量、`24H 断连`、矿机连接地址一键复制，<br>`2H 原流量/压缩后`、压缩率/等级、连接数、在线设备与端口状态（启用/占用/停止） |
+| **单端口精细控制** | 支持单独停止/开启/重新检测占用端口、自定义本地监听端口覆盖，<br>指定专属长连接数（`1–8`）、专属压缩等级（`1–6`）与深度压缩开关 |
+| **系统管理菜单** | 管理推送地址（含实时「地址检测」测速）、修改 Web 端口、安全访问地址（自定义路径前缀），<br>加密隧道管理、数据压缩等级、端口长连接数、远端同步间隔（`10–3600` 秒）、修改管理密码 |
+| **日志与体验** | 运行日志实时查看与一键清空、亮/暗双主题切换、中/英双语切换、<br>记住密码、外网断开 5 秒周期自动检测告警 |
 
 ---
 
@@ -172,8 +179,8 @@ SocatProxy 提供**两层可组合压缩能力**，可在全局或单端口维�
 ### 系统要求
 
 | 配置 | Linux 最低要求 | Linux 推荐配置 | Windows 桌面端 |
-|:---|:---|:---|:---|
-| **操作系统** | Ubuntu 20.04 / Debian 11 / CentOS 8（x86_64） | Ubuntu 22.04 LTS（x86_64） | Windows 10 / 11（含 WebView2 运行时） |
+|:---:|:---|:---|:---|
+| **系统** | Ubuntu 20.04 / Debian 11 / CentOS 8（x86_64） | Ubuntu 22.04 LTS（x86_64） | Windows 10 / 11（含 WebView2 运行时） |
 | **CPU** | 1 核 | 2 核及以上 | 2 核及以上 |
 | **内存** | 512 MB | 1 GB 及以上 | 1 GB 及以上 |
 | **权限** | root 或 `sudo`（支持 `systemd` 守护） | root 或 `sudo` | 普通桌面用户 |
@@ -221,40 +228,6 @@ SocatProxy 提供**两层可组合压缩能力**，可在全局或单端口维�
 
 ---
 
-## 🔧 常用命令与环境变量
-
-<details>
-<summary><strong>⌨️ 点击展开 CLI 参数、脚本子命令与可选环境变量</strong></summary>
-
-**二进制常用参数**
-
-```bash
-./SocatProxy --version              # 查看当前版本
-./SocatProxy --web-port 18080       # 指定本地 Web 控制台端口
-./SocatProxy --devlog-path          # 查看加密诊断日志落盘路径
-```
-
-**管理脚本快捷子命令（支持非交互运维）**
-
-```bash
-install | update | start | stop | restart | status
-set-port | reset-password | tune | verify | logs | error-logs | uninstall
-```
-
-**可选环境变量**
-
-| 变量名 | 作用 |
-|:---|:---|
-| `SOCATPROXY_WEB_PORT` | 覆盖 Web 控制台监听端口 |
-| `SOCAT_PROXY_TUNNEL_CONNS` | 显式指定每端口隧道长连接数（`1–8`） |
-| `SOCAT_DPI_ROTATE_SECS` | 自定义极致档连接轮换周期（秒） |
-| `SOCAT_DPI_SNI_HOST` | 自定义增强/极致档伪装 SNI 域名 |
-| `SOCAT_DPI_FALLBACK_ADDR` | 配置主动探测时的真实回落站点地址 |
-
-</details>
-
----
-
 ## 🔒 安全与稳定性设计
 
 - **配置加密与防损保护**：本地配置以加密文件持久化保存；若遭遇异常断电或文件损坏，自动隔离备份（上限 `5` 份）并记录错误日志，杜绝静默覆写原配置。
@@ -267,9 +240,9 @@ set-port | reset-password | tune | verify | logs | error-logs | uninstall
 ## 🔗 与 SocatMiner 协同说明
 
 | 组件 | 定位 | 核心职责 |
-|:---:|:---|:---|
-| **[SocatMiner](https://github.com/735840086/SocatMiner)** | 矿池代理与节点管理端 | 对接各大矿池、管理 Stratum 节点、生成推送地址与下发加密端口清单 |
-| **SocatProxy**（本项目） | 本地加密与流量压缩端 | 部署于矿机侧，负责本地监听、流式/深度压缩、三档抗 DPI 加密隧道转发与可视化运维 |
+|:---:|:---:|:---|
+| **[SocatMiner](https://github.com/735840086/SocatMiner)** | 矿池代理与<br>节点管理端 | 对接各大矿池、管理 Stratum 节点、生成推送地址与下发加密端口清单 |
+| **SocatProxy**<br><sub>本项目</sub> | 本地加密与<br>流量压缩端 | 部署于矿机侧，负责本地监听、流式/深度压缩、三档抗 DPI 加密隧道转发与可视化运维 |
 
 ---
 
