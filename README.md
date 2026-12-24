@@ -200,7 +200,7 @@ SocatProxy 提供**两层可组合压缩能力**，可在全局或单端口维�
 ```
 
 SocatProxy 安装脚本预览
-<img src="image/socatproxy003.webp" alt="SocatProxy 安装脚本预览" width="900">
+<img src="image/socatproxy003.webp" alt="SocatProxy 安装脚本预览" width="1000">
 
 脚本首次安装会自动避开常见系统保留端口，分配随机安全 Web 端口（`10000–60000`），写入 `systemd` 服务并开机自启，同时支持完整 `sysctl` 内核高并发调优（BBR / `fq` / 缓冲区 / 连接队列按内存分级预设）。
 
