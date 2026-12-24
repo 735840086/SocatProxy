@@ -37,7 +37,7 @@
   <a href="README.en-US.md">📜 English</a>
 </p>
 
-<img src="image/banner.png" alt="SocatProxy 控制台预览" width="900">
+<img src="image/socatproxy001.webp" alt="SocatProxy 控制台预览" width="900">
 
 </div>
 
