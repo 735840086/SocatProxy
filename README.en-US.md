@@ -199,6 +199,9 @@ SocatProxy provides **two composable compression layers** that can be tuned glob
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/735840086/SocatProxy/main/openwrt_x86_64_install.sh)"
 ```
 
+SocatProxy Installation script preview
+<img src="image/socatproxy003.webp" alt="SocatProxy Installation script preview" width="1000">
+
 On initial installation, the script automatically avoids common reserved system ports, assigns a random secure Web port (`10000–60000`), registers a `systemd` service enabled at boot, and includes full `sysctl` high-concurrency kernel tuning (memory-tiered presets for BBR / `fq` / socket buffers / connection queues).
 
 <details>
