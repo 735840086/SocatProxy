@@ -4,12 +4,12 @@
 
 # SocatProxy
 
-**轻量高性能的矿池加密隧道与流量压缩本地终端**
+**抗运营商DPI的矿池数据加密隧道与流量压缩本地终端**
 
 <h4 align="center"> Encrypted Relay & Traffic Compression Client </h4>
 
 <p>
-  <img src="https://img.shields.io/badge/Version-Stable%20v3.0.0-8B5CF6?logo=semver&logoColor=white" alt="Version">
+  <img src="https://img.shields.io/badge/Version-Stable%20-8B5CF6?logo=semver&logoColor=white" alt="Version">
   <a href="https://t.me/SocatMiner">
     <img src="https://img.shields.io/badge/Telegram-SocatMiner-2CA5E0?logo=telegram&logoColor=white" alt="Telegram">
   </a>
