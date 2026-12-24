@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="image/SocatProxy-log.webp" alt="SocatProxy" width="220">
+<img src="image/socatproxy-log.webp" alt="SocatProxy" width="220">
 
 # SocatProxy
 
