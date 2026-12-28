@@ -273,14 +273,14 @@ SocatProxy 安装脚本预览
   </tr>
 </table>
 
+  <p>兼容版 Windows 7 提示：如遇“初始化内置 WebView2 v109 失败”，请确认系统已升级至 Windows 7 SP1，并安装微软官方 KB4474419（SHA-2 代码签名补丁）与 KB2533623。出错时程序会弹出中文提示并记录详情至 logs\startup_error.log，绝不静默闪退。</p>
 <details open>
   <summary><strong>常见浏览器 / SmartScreen 提示怎么处理（展开查看）</strong></summary>
   <br />
-  <p>兼容版 Windows 7 提示：如遇“初始化内置 WebView2 v109 失败”，请确认系统已升级至 Windows 7 SP1，并安装微软官方 KB4474419（SHA-2 代码签名补丁）与 KB2533623。出错时程序会弹出中文提示并记录详情至 logs\startup_error.log，绝不静默闪退。</p>
   
   <p>新版本发布早期下载 Edge / Chrome 与 SmartScreen 可能会弹出「很少有人下载」「发布者：未知」等提示。请按以下步骤核验后使用：</p>
   <ol>
-    <li><strong>确认官方来源并校验哈希</strong>：仅从官方发布地址下载，不要使用不明第三方转存链接。在 PowerShell 中运行：<br /><code>Get-FileHash .\SocatProxy-win10-11-x64.exe -Algorithm SHA256</code>（Win7 替换为对应文件名），核对结果与发布页 <code>&lt;SHA256_校验值占位&gt;</code> 一致。</li>
+    <li><strong>确认官方来源并校验哈希</strong>：仅从官方发布地址下载，不要使用不明第三方转存链接。</li>
     <li><strong>Edge 下载栏提示「很少有人下载」</strong>：弹窗主按钮为「删除」时，切勿直接点击删除；点击条目右侧 <code>…</code> → <strong>「保留」</strong> → <strong>「仍然保留」</strong>。Chrome 提示时同样选择「保留」。</li>
     <li><strong>列表显示「已删除」</strong>：若误点了「删除」按钮，文件已被浏览器移除，回到官方发布地址重新下载并再次核对校验值即可。</li>
     <li><strong>首次打开弹 SmartScreen（发布者：未知）</strong>：确认哈希校验无误后，点击弹窗中的 <strong>「更多信息」</strong> → <strong>「仍要运行」</strong>。</li>
