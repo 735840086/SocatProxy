@@ -275,6 +275,7 @@ On initial installation, the script automatically avoids common reserved system 
 
 <p>Windows 7 Compatibility Note: If you encounter a "failed to initialize bundled WebView2 v109" error, please confirm your system is updated to Windows 7 SP1 and install Microsoft's official KB4474419 (SHA-2 code signing update) and KB2533623. On error, the program shows a prompt dialog (in Chinese) and logs details to <code>logs\startup_error.log</code> instead of crashing silently.</p>
 
+
 <details open>
   <summary><strong>How to Handle Browser / SmartScreen Prompts (Expand for Details)</strong></summary>
   <br />
