@@ -226,8 +226,8 @@ SocatProxy 安装脚本预览
 
 ### 💻 Windows 桌面端
 
-- 发布包内置原生 WebView2 桌面外壳，双击启动即可直接打开图形控制台，无需手动打开浏览器或保留黑框命令行。
-- 支持**系统托盘图标**常驻，点击窗口关闭按钮（`X`）默认最小化到托盘继续在后台稳定转发。
+- 发布包无需安装，双击启动即可直接打开图形控制台，无需手动打开浏览器或保留黑框命令行。
+- 支持**系统托盘图标**常驻，支持**开机自启**，支持**自动配置防火墙**，点击窗口关闭按钮（`X`）默认最小化到托盘继续在后台稳定转发。
 
 <p>
   <img alt="Windows 10/11 x64" src="https://img.shields.io/badge/Windows_10%2F11-x64-2f81f7?style=flat-square&logo=windows&logoColor=white" />
@@ -242,15 +242,15 @@ SocatProxy 安装脚本预览
       <strong>Win10 / Win11 SocatProxy加密端（推荐）</strong><br />
       <sub>适用系统：Windows 10 / 11 (x64)</sub>
       <ul>
-        <li>复用系统自带 WebView2，体积更轻量</li>
-        <li>原生系统监控：CPU 核/线程、内存、负载、磁盘</li>
-        <li>弱网登录优化，异步按需加载图表资源</li>
-        <li>双击打开图形控制台，支持系统托盘常驻</li>
+        <li>调用系统自带 WebView2，无需安装，体积更轻量</li>
+        <li>多功能系统监控</li>
+        <li>开机自启</li>
+        <li>自动配置防火墙</li>
       </ul>
       <p>
         文件名：<code>SocatProxy-win10-11-x64.exe</code><br />
-        版本：<code>vX.Y.Z</code> · 大小：9.11MB<br />
-        SHA-256：<code>&lt;SHA256_校验值占位&gt;</code>
+        版本：<code>Stable</code> · 大小：9.11MB<br />
+        SHA-256：<code>&lt;b13ca538ce6c01ac4eb75a99f020c73d3f64fde160990d9ec22345189e32e0be&gt;</code>
       </p>
       <p><a href="https://hhroot-1309865058.cos.ap-beijing.myqcloud.com/SocatProxy-win10-11-x64.exe"><strong>下载 Win10/11 （推荐）</strong></a></p>
     </td>
@@ -258,17 +258,17 @@ SocatProxy 安装脚本预览
       <strong>Win7 SP1 SocatProxy加密端（兼容版）</strong><br />
       <sub>适用系统：Windows 7 SP1 (x64)</sub>
       <ul>
-        <li>适配老机器运行环境，旧系统也开箱即用</li>
-        <li>原生系统监控：CPU 核/线程、内存、负载、磁盘</li>
-        <li>弱网登录优化，异步按需加载图表资源</li>
-        <li>双击打开图形控制台，支持系统托盘常驻</li>
+        <li>内置运行库，适配老机器运行环境，（缺点体积大）</li>
+        <li>多功能系统监控</li>
+        <li>开机自启</li>
+        <li>自动配置防火墙</li>
       </ul>
       <p>
         文件名：<code>SocatProxy-win7-sp1-v109-x64.exe</code><br />
-        版本：<code>vX.Y.Z</code> · 大小：145.86MB<br />
-        SHA-256：<code>&lt;SHA256_校验值占位&gt;</code>
+        版本：<code>Stable</code> · 大小：145.86MB<br />
+        SHA-256：<code>&lt;0830cc3dd5153a0b8a4e6842fe7f429d818d475f0d9f1ea5540bea2e1b0fc93e&gt;</code>
       </p>
-      <p><a href="https://hhroot-1309865058.cos.ap-beijing.myqcloud.com/SocatProxy-win7--x64.exe"><strong>下载 Win7 SP1 （兼容版）</strong></a></p>
+      <p><a href="https://hhroot-1309865058.cos.ap-beijing.myqcloud.com/SocatProxy-win7--x64.exe"><strong>下载 Win7 （兼容版）</strong></a></p>
     </td>
   </tr>
 </table>
@@ -276,7 +276,9 @@ SocatProxy 安装脚本预览
 <details open>
   <summary><strong>常见浏览器 / SmartScreen 提示怎么处理（展开查看）</strong></summary>
   <br />
-  <p>新版本发布早期下载量较少且暂未购置商业代码签名证书，Edge / Chrome 与 SmartScreen 可能会弹出「很少有人下载」「发布者：未知」等提示。请按以下步骤核验后使用：</p>
+  <p>兼容版 Windows 7 提示：如遇“初始化内置 WebView2 v109 失败”，请确认系统已升级至 Windows 7 SP1，并安装微软官方 KB4474419（SHA-2 代码签名补丁）与 KB2533623。出错时程序会弹出中文提示并记录详情至 logs\startup_error.log，绝不静默闪退。</p>
+  
+  <p>新版本发布早期下载 Edge / Chrome 与 SmartScreen 可能会弹出「很少有人下载」「发布者：未知」等提示。请按以下步骤核验后使用：</p>
   <ol>
     <li><strong>确认官方来源并校验哈希</strong>：仅从官方发布地址下载，不要使用不明第三方转存链接。在 PowerShell 中运行：<br /><code>Get-FileHash .\SocatProxy-win10-11-x64.exe -Algorithm SHA256</code>（Win7 替换为对应文件名），核对结果与发布页 <code>&lt;SHA256_校验值占位&gt;</code> 一致。</li>
     <li><strong>Edge 下载栏提示「很少有人下载」</strong>：弹窗主按钮为「删除」时，切勿直接点击删除；点击条目右侧 <code>…</code> → <strong>「保留」</strong> → <strong>「仍然保留」</strong>。Chrome 提示时同样选择「保留」。</li>
@@ -295,7 +297,7 @@ SocatProxy 安装脚本预览
 
 ---
 
-## 🔗 与 SocatMiner 协同说明
+## 🔗 与 SocatMiner系统 协同说明
 
 | 组件 | 定位 | 核心职责 |
 |:---:|:---:|:---|
