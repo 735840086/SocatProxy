@@ -1,4 +1,4 @@
-<div align="center">
+[<div align="center">
 
 <img src="image/socatproxy-log.webp" alt="SocatProxy" width="2800">
 
@@ -237,7 +237,7 @@ SocatProxy 安装脚本预览
 </p>
 
 <p>
-  <a href="https://dl.xxtf.mom/spwin10/SocatProxy-win10-11-x64.exe"><img src="image/win10-card-zh.svg" width="49%" alt="下载 Win10 / Win11 加密端（推荐 · 常规版）" /></a>&nbsp;&nbsp;<a href="<发布页直链占位>"><img src="image/win7-card-zh.svg" width="49%" alt="下载 Win7 SP1 加密端（v109 兼容版）" /></a>
+  <a href="https://dl.xxtf.mom/spwin10/SocatProxy-win10-11-x64.exe"><img src="image/win10-card-zh.svg" width="49%" alt="下载 Win10 / Win11 SocatProxy加密端（推荐版）" /></a>&nbsp;&nbsp;<a href="https://hhroot-1309865058.cos.ap-beijing.myqcloud.com/SocatProxy-win7--x64.exe"><img src="image/win7-card-zh.svg" width="49%" alt="下载 Win7 SocatProxy加密端（老机器 兼容版）" /></a>
 </p>
 
 <details open>
@@ -370,3 +370,4 @@ SocatProxy 是一款配套矿池通信的本地加密转发与流量压缩客户
 Made with ❤️ by SocatProxy Team
 
 </div>
+](https://dl.xxtf.mom/spwin10/SocatProxy-win10-11-x64.exe)
