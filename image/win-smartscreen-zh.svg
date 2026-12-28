@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="894" height="276" viewBox="0 0 894 276" role="img" aria-label="常见浏览器与 SmartScreen 提示处理步骤">
+  <!-- Outer container -->
+  <rect x="0.5" y="0.5" width="893" height="275" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+
+  <!-- Yellow notice bar -->
+  <rect x="18" y="18" width="858" height="42" rx="6" fill="#201a0d" stroke="#d29922" stroke-opacity="0.38" stroke-width="1" />
+  <!-- Shield warning icon (Octicon) -->
+  <g transform="translate(31,31.5) scale(0.94)">
+    <path d="M7.467.133a1.748 1.748 0 0 1 1.066 0l5.25 1.68A1.75 1.75 0 0 1 15 3.48V7c0 1.566-.32 3.182-1.303 4.682-.983 1.498-2.585 2.813-5.032 3.855a1.697 1.697 0 0 1-1.33 0c-2.447-1.042-4.049-2.357-5.032-3.855C1.32 10.182 1 8.566 1 7V3.48a1.75 1.75 0 0 1 1.217-1.667Zm.61 1.429a.25.25 0 0 0-.153 0l-5.25 1.68a.25.25 0 0 0-.174.238V7c0 1.358.275 2.666 1.057 3.86.784 1.194 2.121 2.34 4.366 3.297a.196.196 0 0 0 .154 0c2.245-.957 3.582-2.103 4.366-3.297C13.225 9.666 13.5 8.358 13.5 7V3.48a.25.25 0 0 0-.174-.237Z" fill="#d29922" />
+    <path d="M8.75 4.75a.75.75 0 0 0-1.5 0v3.5a.75.75 0 0 0 1.5 0Zm-.75 6.5a.9.9 0 1 0 0-1.8.9.9 0 0 0 0 1.8Z" fill="#d29922" />
+  </g>
+  <text x="54" y="43.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12.2" fill="#e3b341">原因：新版早期下载量少且暂未购置商业代码签名证书，Edge / Chrome 与 SmartScreen 可能提示<tspan font-weight="700">「很少有人下载」</tspan>、<tspan font-weight="700">「发布者：未知」</tspan>。</text>
+
+  <!-- Step 1 -->
+  <g>
+    <rect x="18" y="74" width="423" height="88" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1" />
+    <circle cx="40" cy="98" r="10" fill="#21262d" stroke="#30363d" stroke-width="1" />
+    <text x="40" y="102" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11" font-weight="700" fill="#58a6ff">1</text>
+    <text x="58" y="102.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="13" font-weight="700" fill="#f0f6fc">确认官方来源并校验哈希</text>
+    <text x="58" y="125" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#c9d1d9">仅信任官方发布地址，切勿用不明第三方转存文件；</text>
+    <text x="58" y="146" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#c9d1d9">复制下方 PowerShell 校验命令核对 SHA-256 校验值。</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g>
+    <rect x="453" y="74" width="423" height="88" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1" />
+    <circle cx="475" cy="98" r="10" fill="#21262d" stroke="#30363d" stroke-width="1" />
+    <text x="475" y="102" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11" font-weight="700" fill="#58a6ff">2</text>
+    <text x="493" y="102.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="13" font-weight="700" fill="#f0f6fc">Edge 提示「很少有人下载」</text>
+    <text x="493" y="125" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#c9d1d9">主按钮显示「删除」时切勿直接点；点条目右侧</text>
+    <rect x="751.0" y="111.5" width="24.0" height="19" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+    <text x="763.0" y="124.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11.2" font-weight="600" fill="#f0f6fc">…</text>
+    <text x="780" y="125" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#c9d1d9">→</text>
+    <rect x="797.0" y="111.5" width="38.0" height="19" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+    <text x="816.0" y="124.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11.2" font-weight="600" fill="#f0f6fc">保留</text>
+    <text x="493" y="147" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#c9d1d9">→</text>
+    <rect x="511.0" y="133.5" width="58.0" height="19" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+    <text x="540.0" y="146.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11.2" font-weight="600" fill="#f0f6fc">仍然保留</text>
+    <text x="572" y="147" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#c9d1d9">（Chrome 提示同理选择保留）。</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g>
+    <rect x="18" y="174" width="423" height="88" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1" />
+    <circle cx="40" cy="198" r="10" fill="#21262d" stroke="#30363d" stroke-width="1" />
+    <text x="40" y="202" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11" font-weight="700" fill="#58a6ff">3</text>
+    <text x="58" y="202.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="13" font-weight="700" fill="#f0f6fc">列表显示「已删除」</text>
+    <text x="58" y="225" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#c9d1d9">若误点了弹窗中的</text>
+    <rect x="159.0" y="211.5" width="38.0" height="19" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+    <text x="178.0" y="224.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11.2" font-weight="600" fill="#f0f6fc">删除</text>
+    <text x="203" y="225" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#c9d1d9">导致文件被移除，回到官方发布</text>
+    <text x="58" y="246" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#c9d1d9">地址重新下载，并再次核对 SHA-256 校验值即可。</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g>
+    <rect x="453" y="174" width="423" height="88" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1" />
+    <circle cx="475" cy="198" r="10" fill="#21262d" stroke="#30363d" stroke-width="1" />
+    <text x="475" y="202" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11" font-weight="700" fill="#58a6ff">4</text>
+    <text x="493" y="202.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="13" font-weight="700" fill="#f0f6fc">首次打开弹 SmartScreen</text>
+    <text x="493" y="225" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#c9d1d9">看到「发布者：未知」且已确认哈希无误后，点弹窗</text>
+    <rect x="493.0" y="233.5" width="58.0" height="19" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+    <text x="522.0" y="246.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11.2" font-weight="600" fill="#f0f6fc">更多信息</text>
+    <text x="557" y="247" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#c9d1d9">→</text>
+    <rect x="575.0" y="233.5" width="58.0" height="19" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+    <text x="604.0" y="246.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11.2" font-weight="600" fill="#f0f6fc">仍要运行</text>
+    <text x="639" y="247" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#c9d1d9">即可正常启动。</text>
+  </g>
+</svg>

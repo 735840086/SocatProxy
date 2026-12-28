@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="348" viewBox="0 0 440 348" role="img" aria-label="Win7 SP1 Client">
+  <defs>
+    <linearGradient id="btnGreenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#29903b" />
+      <stop offset="100%" stop-color="#238636" />
+    </linearGradient>
+  </defs>
+
+  <!-- Card background & border -->
+  <rect x="0.5" y="0.5" width="439" height="347" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+
+  <!-- Top accent bar -->
+  <path d="M 2.36 4.2 A 7.5 7.5 0 0 1 8.5 1 L 431.5 1 A 7.5 7.5 0 0 1 437.64 4.2 Z" fill="#3fb950" />
+
+  <!-- Header title & subtitle -->
+  <text x="24" y="37" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="15.5" font-weight="700" fill="#f0f6fc">Win7 SP1 Client</text>
+  <text x="24" y="59" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12" fill="#8b949e">Supported OS: Windows 7 SP1 (x64)</text>
+
+  <!-- Pill badge -->
+  <rect x="302" y="20" width="114" height="24" rx="12" fill="#172920" stroke="#2ea043" stroke-opacity="0.4" stroke-width="1" />
+  <text x="359.0" y="36" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11.2" font-weight="600" fill="#3fb950">v109 Compatible</text>
+
+  <!-- Feature list -->
+  <g>
+    <circle cx="29" cy="88" r="2.2" fill="#8b949e" />
+    <text x="40" y="92" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12.2" fill="#c9d1d9">Adapted for v109 runtime, ready on legacy Win7</text>
+    <circle cx="29" cy="112" r="2.2" fill="#8b949e" />
+    <text x="40" y="116" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12.2" fill="#c9d1d9">Native system monitor: CPU, memory, load &amp; disk</text>
+    <circle cx="29" cy="136" r="2.2" fill="#8b949e" />
+    <text x="40" y="140" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12.2" fill="#c9d1d9">Weak-network login &amp; async on-demand chart load</text>
+    <circle cx="29" cy="160" r="2.2" fill="#8b949e" />
+    <text x="40" y="164" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12.2" fill="#c9d1d9">Double-click GUI console with system tray mode</text>
+  </g>
+
+  <!-- Embedded metadata box -->
+  <rect x="24" y="186" width="392" height="82" rx="6" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+  <text x="38" y="209" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11.8" fill="#8b949e">File: <tspan font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="11.4" fill="#e6edf3">SocatProxy-win7-sp1-v109-x64.exe</tspan></text>
+  <text x="38" y="231" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11.8" fill="#8b949e">Version: <tspan font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="11.4" fill="#e6edf3">vX.Y.Z</tspan><tspan fill="#8b949e"> · Size: ~XX MB</tspan></text>
+  <text x="38" y="253" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="11.8" fill="#8b949e">SHA-256: <tspan font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="11.2" fill="#e6edf3">&lt;SHA256_CHECKSUM_PLACEHOLDER&gt;</tspan></text>
+
+  <!-- Solid clickable download button -->
+  <rect x="24" y="284" width="392" height="42" rx="6" fill="url(#btnGreenGrad)" stroke="#f0f6fc" stroke-opacity="0.16" stroke-width="1" />
+  <g transform="translate(61,298) scale(0.875)">
+    <path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z" fill="#ffffff" />
+    <path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z" fill="#ffffff" />
+  </g>
+  <text x="81" y="309.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="12.6" font-weight="600" fill="#ffffff">Download Win7 SP1 (&lt;RELEASE_URL_PLACEHOLDER&gt;)</text>
+</svg>
