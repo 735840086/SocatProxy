@@ -268,7 +268,7 @@ SocatProxy 安装脚本预览
         版本：<code>vX.Y.Z</code> · 大小：约 XX MB<br />
         SHA-256：<code>&lt;SHA256_校验值占位&gt;</code>
       </p>
-      <p><a href="<发布页直链占位>"><strong>下载 Win7 SP1 模板（占位）</strong></a></p>
+      <p><a href="https://dl.xxtf.mom/spwin10/SocatProxy-win10-11-x64.exe"><strong>下载 Win7 SP1 模板（占位）</strong></a></p>
     </td>
   </tr>
 </table>
