@@ -38,7 +38,7 @@
   <strong>📜 English</strong>
 </p>
 
-<img src="image/socatproxy001.webp" alt="SocatProxy Console Preview" width="900">
+<img src="image/socatproxy001.webp" alt="SocatProxy Console Preview" width="1500">
 
 </div>
 
@@ -86,10 +86,10 @@ Mandatory end-to-end encrypted communication with server fingerprint pinning (pl
 <table>
   <thead>
     <tr>
-      <th align="center">① Miner Access&nbsp;➔</th>
-      <th align="center">② Local Proxy&nbsp;➔</th>
-      <th align="center">③ Secure Tunnel&nbsp;➔</th>
-      <th align="center">④ Remote Node&nbsp;➔</th>
+      <th align="center">① Miner Access ➔</th>
+      <th align="center">② Local Proxy ➔</th>
+      <th align="center">③ Secure Tunnel ➔</th>
+      <th align="center">④ Remote Node ➔</th>
       <th align="center">⑤ Upstream Pool</th>
     </tr>
   </thead>
@@ -125,9 +125,9 @@ Mandatory end-to-end encrypted communication with server fingerprint pinning (pl
 
 | Tier | Positioning | Core Mechanism | Overhead Reference |
 |:---:|:---:|:---|:---:|
-| **Standard**<br><sub>(Default)</sub> | Low-Overhead<br>Balanced | Full-frame encryption + encrypted length headers + light random padding + jittered heartbeats, eliminating fixed packet headers and periodic heartbeat signatures | `~+8%–12%` |
-| **Enhanced** | Fingerprint Mimicry<br>Anti-Probing | Builds on Standard with browser fingerprint mimicry (cipher order + ALPN + SNI), paired with real-site fallback that returns normal web pages to unauthorized probes | Near Zero |
-| **Extreme** | All 3 Layers<br>Seamless Rotation | All three layers enabled, adding encrypted encapsulation and 15–45 min seamless connection rotation, with stronger bucketed padding to erase long-lived connection and packet-size signatures | `~+15%–25%` |
+| **Standard**<br><sub>(Default)</sub> | Low-Overhead Balanced | Full-frame encryption + encrypted length headers + light random padding + jittered heartbeats,<br>eliminating fixed packet headers and periodic heartbeat signatures | `~+8%–12%` |
+| **Enhanced** | Fingerprint Mimicry<br>Anti-Probing | Builds on Standard with browser fingerprint mimicry (cipher order + ALPN + SNI),<br>paired with real-site fallback that returns normal web pages to unauthorized probes | Near Zero |
+| **Extreme** | All 3 Layers<br>Seamless Rotation | All three layers enabled, adding encrypted encapsulation and 15–45 min seamless connection rotation,<br>with stronger bucketed padding to erase long-lived connection and packet-size signatures | `~+15%–25%` |
 
 </div>
 
@@ -164,12 +164,12 @@ SocatProxy provides **two composable compression layers** that can be tuned glob
 
 | Module | Core Capabilities |
 |:---:|:---|
-| **Overview Dashboard** | Real-time `24H Combined Traffic` curve and compression ratio stats, raw vs. compressed traffic, inbound/outbound connections, active & disconnected workers, and average remote latency |
-| **Host Monitor Card** | Live display of program version, uptime, OS, CPU cores/threads, memory usage, system load, and storage utilization |
-| **Port Forwarding List** | Displays coin, remote server & port latency, inbound/outbound traffic, `24H Disconnects`, one-click miner URL copy, `2H Raw/Compressed`, compression ratio/level, connections, online workers, and status (Active / Occupied / Stopped) |
-| **Per-Port Fine Control** | Stop, start, or re-check occupied ports individually, override local listen ports, and configure dedicated persistent connections (`1–8`), compression level (`1–6`), and deep compression toggle |
-| **System Settings Menu** | Manage push URLs (with live "Address Test" latency probe), change Web port, set Secure Access Path (custom prefix), Encrypted Tunnel Management, compression level, per-port pool size, remote sync interval (`10–3600`s), and admin password |
-| **Logs & Experience** | Live runtime log viewer with one-click clear, Light/Dark theme switch, Chinese/English UI toggle, remember password, and 5-second periodic WAN disconnect alerts |
+| **Overview Dashboard** | Real-time `24H Combined Traffic` curve and compression ratio stats, raw vs. compressed traffic,<br>inbound/outbound connections, active & disconnected workers, and average remote latency |
+| **Host Monitor Card** | Live display of program version, uptime, OS, CPU cores/threads,<br>memory usage, system load, and storage utilization |
+| **Port Forwarding List** | Displays coin, remote server & port latency, inbound/outbound traffic, `24H Disconnects`, one-click miner URL copy,<br>`2H Raw/Compressed`, compression ratio/level, connections, online workers, and status (Active / Occupied / Stopped) |
+| **Per-Port Fine Control** | Stop, start, or re-check occupied ports individually, override local listen ports,<br>and configure dedicated persistent connections (`1–8`), compression level (`1–6`), and deep compression toggle |
+| **System Settings Menu** | Manage push URLs (with live "Address Test" latency probe), change Web port, set Secure Access Path (custom prefix),<br>Encrypted Tunnel Management, compression level, per-port pool size, remote sync interval (`10–3600`s), and admin password |
+| **Logs & Experience** | Live runtime log viewer with one-click clear, Light/Dark theme switch, Chinese/English UI toggle,<br>remember password, and 5-second periodic WAN disconnect alerts |
 
 ---
 
@@ -199,8 +199,8 @@ SocatProxy provides **two composable compression layers** that can be tuned glob
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/735840086/SocatProxy/main/openwrt_x86_64_install.sh)"
 ```
 
-SocatProxy Installation script preview
-<img src="image/socatproxy003.webp" alt="SocatProxy Installation script preview" width="1000">
+SocatProxy Installation Script Preview
+<img src="image/socatproxy003.webp" alt="SocatProxy Installation Script Preview" width="1000">
 
 On initial installation, the script automatically avoids common reserved system ports, assigns a random secure Web port (`10000–60000`), registers a `systemd` service enabled at boot, and includes full `sysctl` high-concurrency kernel tuning (memory-tiered presets for BBR / `fq` / socket buffers / connection queues).
 
@@ -226,8 +226,67 @@ On initial installation, the script automatically avoids common reserved system 
 
 ### 💻 Windows Desktop
 
-- Bundles a native WebView2 desktop shell—double-click to open the graphical console directly without launching a browser manually or keeping a terminal window open.
-- Supports **system tray residency**; clicking the window close button (`X`) minimizes to the tray by default so background relaying continues uninterrupted.
+- No installation required—double-click to launch the graphical console directly without manually opening a browser or keeping a terminal window open.
+- Supports **system tray residency**, **launch at startup**, and **automatic firewall configuration**; clicking the window close button (`X`) minimizes to the tray by default so background relaying continues uninterrupted.
+
+<p>
+  <img alt="Windows 10/11 x64" src="https://img.shields.io/badge/Windows_10%2F11-x64-2f81f7?style=flat-square&logo=windows&logoColor=white" />
+  <img alt="Windows 7 SP1 x64" src="https://img.shields.io/badge/Windows_7_SP1-x64_v109-3fb950?style=flat-square" />
+  <img alt="WebView2" src="https://img.shields.io/badge/Runtime-WebView2-6e7681?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/Release-vX.Y.Z-30363d?style=flat-square" />
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Win10 / Win11 SocatProxy Encrypted Client (Recommended)</strong><br />
+      <sub>Supported OS: Windows 10 / 11 (x64)</sub>
+      <ul>
+        <li>Uses built-in system WebView2, no installation required, lighter package size</li>
+        <li>Multi-function system monitoring</li>
+        <li>Launch at startup</li>
+        <li>Automatic firewall configuration</li>
+      </ul>
+      <p>
+        File: <code>SocatProxy-win10-11-x64.exe</code><br />
+        Version: <code>Stable</code> · Size: 9.11MB<br />
+        SHA-256: <code>b13ca538ce6c01ac4eb75a99f020c73d3f64fde160990d9ec22345189e32e0be</code>
+      </p>
+      <p><a href="https://hhroot-1309865058.cos.ap-beijing.myqcloud.com/SocatProxy-win10-11-x64.exe"><strong>Download Win10/11 (Recommended)</strong></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Win7 SP1 SocatProxy Encrypted Client (Compatibility)</strong><br />
+      <sub>Supported OS: Windows 7 SP1 (x64)</sub>
+      <ul>
+        <li>Bundles runtime library for legacy systems (drawback: larger file size)</li>
+        <li>Multi-function system monitoring</li>
+        <li>Launch at startup</li>
+        <li>Automatic firewall configuration</li>
+      </ul>
+      <p>
+        File: <code>SocatProxy-win7-sp1-v109-x64.exe</code><br />
+        Version: <code>Stable</code> · Size: 145.86MB<br />
+        SHA-256: <code>0830cc3dd5153a0b8a4e6842fe7f429d818d475f0d9f1ea5540bea2e1b0fc93e</code>
+      </p>
+      <p><a href="https://hhroot-1309865058.cos.ap-beijing.myqcloud.com/SocatProxy-win7--x64.exe"><strong>Download Win7 (Compatibility)</strong></a></p>
+    </td>
+  </tr>
+</table>
+
+<p>Windows 7 Compatibility Note: If you encounter a "failed to initialize bundled WebView2 v109" error, please confirm your system is updated to Windows 7 SP1 and install Microsoft's official KB4474419 (SHA-2 code signing update) and KB2533623. On error, the program shows a prompt dialog (in Chinese) and logs details to <code>logs\startup_error.log</code> instead of crashing silently.</p>
+
+<details open>
+  <summary><strong>How to Handle Browser / SmartScreen Prompts (Expand for Details)</strong></summary>
+  <br />
+
+  <p>When downloading a newly released build, Edge / Chrome and SmartScreen may display warnings such as "isn't commonly downloaded" or "Publisher: Unknown". Follow the steps below to verify and proceed:</p>
+  <ol>
+    <li><strong>Confirm official source and verify checksum</strong>: Only download from official release URLs—do not use unverified third-party mirrors.</li>
+    <li><strong>Edge shows "isn't commonly downloaded"</strong>: When the primary popup button says "Delete", do not click it. Click <code>…</code> on the right side of the download item → <strong>"Keep"</strong> → <strong>"Keep anyway"</strong>. On Chrome, likewise select "Keep".</li>
+    <li><strong>List shows "Deleted"</strong>: If you accidentally clicked "Delete", the browser removed the file. Return to the official release URL, re-download it, and verify the SHA-256 checksum again.</li>
+    <li><strong>SmartScreen appears on first launch (Publisher: Unknown)</strong>: After confirming the SHA-256 checksum matches, click <strong>"More info"</strong> → <strong>"Run anyway"</strong> in the dialog.</li>
+  </ol>
+</details>
 
 ---
 
@@ -239,7 +298,7 @@ On initial installation, the script automatically avoids common reserved system 
 
 ---
 
-## 🔗 Working with SocatMiner
+## 🔗 Working with SocatMiner System
 
 | Component | Positioning | Core Responsibilities |
 |:---:|:---:|:---|
