@@ -239,7 +239,7 @@ SocatProxy 安装脚本预览
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong>Win10 / Win11 SocatProxy加密端（推荐）</strong><br />
+      <strong>✅ Win10 / Win11 SocatProxy加密端（推荐）</strong><br />
       <sub>适用系统：Windows 10 / 11 (x64)</sub>
       <ul>
         <li>调用系统自带 WebView2，无需安装，体积更轻量</li>
@@ -255,7 +255,7 @@ SocatProxy 安装脚本预览
       <p><a href="https://hhroot-1309865058.cos.ap-beijing.myqcloud.com/SocatProxy-win10-11-x64.exe"><strong>下载 Win10/11 （推荐）</strong></a></p>
     </td>
     <td width="50%" valign="top">
-      <strong>Win7 SP1 SocatProxy加密端（兼容版）</strong><br />
+      <strong>📦 Win7 SP1 SocatProxy加密端（兼容版）</strong><br />
       <sub>适用系统：Windows 7 SP1 (x64)</sub>
       <ul>
         <li>内置运行库，适配老机器运行环境，（缺点体积大）</li>
