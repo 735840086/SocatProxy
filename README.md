@@ -237,7 +237,7 @@ SocatProxy 安装脚本预览
 </p>
 
 <p>
-  <a href="<发布页直链占位>"><img src="image/win10-card-zh.svg" width="49%" alt="下载 Win10 / Win11 加密端（推荐 · 常规版）" /></a>&nbsp;&nbsp;<a href="<发布页直链占位>"><img src="image/win7-card-zh.svg" width="49%" alt="下载 Win7 SP1 加密端（v109 兼容版）" /></a>
+  <a href="https://dl.xxtf.mom/spwin10/SocatProxy-win10-11-x64.exe"><img src="image/win10-card-zh.svg" width="49%" alt="下载 Win10 / Win11 加密端（推荐 · 常规版）" /></a>&nbsp;&nbsp;<a href="<发布页直链占位>"><img src="image/win7-card-zh.svg" width="49%" alt="下载 Win7 SP1 加密端（v109 兼容版）" /></a>
 </p>
 
 <details open>
